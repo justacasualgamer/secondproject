@@ -1,0 +1,10 @@
+select, button {
+    display: block;
+    margin-bottom: 5px;
+}
+h1 {
+    font-family: 'Comic Sans MS';
+}
+textarea {
+    resize: none;
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>second project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Messing around with localStorage (first time using this)</h1>
+    <textarea id="key" placeholder="Key"></textarea>
+    <textarea id="val" placeholder="Value"></textarea>
+    <select id="select">
+        <option value=""></option>
+        <option value="add">Add/Change Value</option>
+        <option value="del">Remove Value</option>
+        <option value="clear">Clear All Values</option>
+        <option value="value">Check Value Of Key</option>
+    </select>
+    <button id="submit">Submit</button>
+
+    <script> //yes nutton is intentional
+        let nutton = document.getElementById("submit");
+        console.log(nutton);
+        function add() {
+            const key = document.getElementById("key").value;
+            const val = document.getElementById("val").value;
+            localStorage.setItem(key, val);
+            alert("Added item \"" + val + "\" to key " + key);
+        }
+        function remove() {
+            const key = document.getElementById("key").value;
+            localStorage.removeItem(key);
+            alert("Removed item from key " + key);
+        }
+        function clear() {
+            localStorage.clear();
+            alert("Cleared all values from localStorage");
+        }
+        function value() {
+            const key = document.getElementById("key").value;
+            alert(localStorage.getItem(key));
+        }
+        nutton.addEventListener("click", function() {
+            const type = document.getElementById("select").value;
+            if (type == "add") {
+                add();
+            }
+            else if (type == "del") {
+                remove();
+            }
+            else if (type == "clear") {
+                clear();
+            }
+            else if (type == "value") {
+                value();
+            }
+            else {
+                alert("what are you doing? choose a selection!");
+            }
+        })
+    </script>
+</body>
+
+</html> <!--yes this is a 67 lines code-->
